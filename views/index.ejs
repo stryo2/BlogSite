@@ -47,6 +47,12 @@
             <a class="read-more" href="/post/<%= index %>">Read more →</a>
             <br>
             <a href="/edit/<%= index %>">Edit</a>
+            <form action="/posts/<%= index %>/delete" method="POST" style="display:inline;">
+               <button type="submit" class="btn btn--ghost" onclick="return confirm('Delete this post? This cannot be undone.');">
+              Delete
+             </button>
+             </form>
+
           </div>
         </article>
       </li>

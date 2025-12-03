@@ -65,6 +65,18 @@ app.get('/post/:id', (req, res) => {
         content: post.content 
     });
 });
+
+function deletePostById(id) {
+  const idx = posts.findIndex(p => String(p.id) === String(id));
+  posts.splice(idx, 1);
+}
+app.post('/posts/:id/delete', (req, res) => {
+ const index = req.params.id;
+   deletePostById(index);
+ 
+  res.redirect('/');
+});
+
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
