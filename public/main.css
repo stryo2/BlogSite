@@ -1,0 +1,486 @@
+:root{
+/* Palette variables (Minimal Modern Pastel) */
+--pale-lilac: #E8E0F4;
+--soft-blue-gray: #DDE6F0;
+--light-rose: #F3DCE4;
+--desaturated-teal: #C9E8E2;
+--dusty-lavender-accent: #C1B4D9;
+
+/* Semantic colors */
+--text: #2E2A2F; /* dark-on-light body text for AA contrast */
+--muted: #8A8790; /* secondary text */
+--white: #FFFFFF;
+
+/* Accessibility tints (slightly darker for interactive contrast) */
+--accent-contrast: #A890C3; /* darker tint of dusty-lavender-accent for buttons/CTAs */
+--card-bg: #FFFFFF;
+--surface: #FBFAFC;
+
+/* Spacing / layout */
+--space-xs: 6px;
+--space-sm: 12px;
+--space-md: 20px;
+--space-lg: 32px;
+--space-xl: 56px;
+
+/* Typography scale (modular) */
+--font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--font-head: "Merriweather", Georgia, "Times New Roman", serif;
+
+--fs-xxs: 12px;
+--fs-xs: 14px;
+--fs-sm: 16px;
+--fs-md: 18px;
+--fs-lg: 22px;
+--fs-xl: 28px;
+--fs-xxl: 36px;
+--line-height-tight: 1.2;
+--line-height: 1.5;
+--radius: 12px;
+
+/* Shadows / depth (soft) */
+--shadow-soft: 0 6px 18px rgba(46,42,47,0.06);
+--shadow-subtle: 0 4px 10px rgba(46,42,47,0.04);
+--shadow-focus: 0 0 0 4px rgba(193,180,217,0.18); /* dusty-lavender glow for focus */
+
+/* Breakpoints */
+--bp-tablet: 600px;
+--bp-desktop: 1024px;
+}
+
+/* -------------------------
+Base reset & sensible defaults
+------------------------- */
+/* Minimal reset to ensure consistent rendering */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, #root {
+height: 100%;
+}
+
+html {
+font-size: 16px;
+-webkit-text-size-adjust: 100%;
+-moz-osx-font-smoothing: grayscale;
+-webkit-font-smoothing: antialiased;
+}
+
+body {
+margin: 0;
+font-family: var(--font-body);
+color: var(--text);
+background: linear-gradient(180deg, var(--surface) 0%, var(--soft-blue-gray) 100%); /* calming gradient */
+line-height: var(--line-height);
+font-feature-settings: "ss01" 1;
+-webkit-font-feature-settings: "ss01" on;
+-moz-osx-font-smoothing: grayscale;
+-webkit-tap-highlight-color: transparent;
+-webkit-font-smoothing: antialiased;
+}
+
+/* Default link styles - accessible color & subtle interactions */
+a {
+color: var(--text);
+text-decoration: none;
+transition: all 180ms ease;
+}
+a:hover,
+a:focus {
+/* subtle glow + underline in dusty lavender */
+text-decoration: underline;
+text-decoration-color: var(--dusty-lavender-accent);
+text-decoration-thickness: 2px;
+text-underline-offset: 4px;
+box-shadow: 0 2px 8px rgba(193,180,217,0.08);
+outline: none;
+}
+
+/* Accessible focus-visible for keyboard users */
+:focus-visible {
+outline: 3px solid transparent;
+box-shadow: var(--shadow-focus);
+border-radius: 8px;
+}
+
+/* -------------------------
+Typography scale & headings
+------------------------- */
+h1, h2, h3, h4, h5 {
+margin: 0 0 calc(var(--space-sm)) 0;
+font-family: var(--font-head);
+color: var(--text);
+line-height: var(--line-height-tight);
+letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--fs-xxl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); }
+p { margin: 0 0 var(--space-sm) 0; font-size: var(--fs-sm); color: var(--text); }
+
+/* Muted text utility */
+.muted, .text-muted { color: var(--muted); font-size: var(--fs-sm); }
+
+/* -------------------------
+Layout helpers & utilities
+------------------------- */
+/* Centering container with max-width and responsive padding */
+.container {
+width: 100%;
+margin-left: auto;
+margin-right: auto;
+padding-left: var(--space-md);
+padding-right: var(--space-md);
+max-width: 1100px;
+}
+
+/* Simple responsive grid helper */
+.grid {
+display: grid;
+gap: var(--space-md);
+}
+.grid--2 { grid-template-columns: 1fr; }
+.grid--3 { grid-template-columns: 1fr; }
+
+@media (min-width: var(--bp-tablet)) {
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: var(--bp-desktop)) {
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Generic card utility used site-wide */
+.card {
+background: var(--card-bg);
+border-radius: var(--radius);
+box-shadow: var(--shadow-soft);
+padding: var(--space-md);
+transition: transform 180ms ease, box-shadow 180ms ease;
+overflow: hidden;
+}
+.card:hover,
+.card:focus-within {
+transform: translateY(-6px);
+box-shadow: 0 10px 30px rgba(46,42,47,0.08);
+}
+
+/* Small helpers */
+.center { text-align: center; }
+.row { display:flex; gap: var(--space-md); align-items:center; }
+.stack { display:flex; flex-direction:column; gap: var(--space-sm); }
+
+/* Visually-hidden but accessible */
+.sr-only {
+position: absolute !important;
+height: 1px; width: 1px;
+overflow: hidden;
+clip: rect(1px, 1px, 1px, 1px);
+white-space: nowrap;
+border: 0; padding: 0; margin: -1px;
+}
+
+/* -------------------------
+Header & nav
+------------------------- */
+.site-header {
+background: linear-gradient(180deg, rgba(232,224,244,0.6), rgba(255,255,255,0.85));
+backdrop-filter: blur(6px);
+border-bottom: 1px solid rgba(46,42,47,0.03);
+position: sticky;
+top: 0;
+z-index: 60;
+}
+.site-header .container {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: var(--space-md);
+padding-top: var(--space-sm);
+padding-bottom: var(--space-sm);
+}
+
+/* Logo placement & variants */
+/* .logo contains SVG-friendly constraints and badge variant */
+.logo {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+max-height: 56px; /* SVG-friendly max height */
+}
+.logo img,
+.logo svg {
+display: block;
+max-height: 56px;
+width: auto;
+}
+
+/* Circular badge option for favicon / compact UI */
+.logo--badge {
+width: 44px;
+height: 44px;
+margin-right: auto;
+border-radius: 999px;
+display:inline-grid;
+place-items:center;
+background: linear-gradient(135deg, var(--dusty-lavender-accent), var(--pale-lilac));
+box-shadow: var(--shadow-subtle);
+flex-shrink: 0;
+}
+
+/* Accent & simplified versions for small sizes */
+.logo--accent { background-color: var(--dusty-lavender-accent); color: var(--white); }
+.logo--mono { background-color: transparent; color: var(--text); }
+
+/* Brand title centered (subtle) */
+.brand {
+position: absolute; /* centered visually without disrupting left logo/right nav */
+left: 50%;
+transform: translateX(-50%);
+font-family: var(--font-head);
+font-size: var(--fs-sm);
+letter-spacing: 0.02em;
+color: var(--muted);
+pointer-events: none; /* decorative only */
+opacity: 0.95;
+}
+
+/* Navigation */
+.site-nav {
+display: flex;
+gap: var(--space-sm);
+align-items: center;
+}
+.site-nav a {
+padding: calc(var(--space-xs) + 2px) var(--space-sm);
+border-radius: 8px;
+color: var(--text);
+font-weight: 600;
+transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.site-nav a:hover {
+transform: translateY(-4px);
+box-shadow: var(--shadow-subtle);
+color: var(--text);
+}
+
+/* -------------------------
+Hero
+------------------------- */
+.hero {
+padding: var(--space-lg) 0;
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--space-lg);
+align-items: center;
+}
+.hero__inner {
+display:flex;
+gap: var(--space-md);
+align-items:center;
+justify-content: space-between;
+flex-direction: column;
+text-align: center;
+}
+.hero h1 {
+font-size: clamp(28px, 4vw, var(--fs-xxl));
+margin-bottom: var(--space-sm);
+}
+.hero p {
+color: var(--muted);
+max-width: 70ch;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* Hero visual / logo usage */
+.hero .hero-badge {
+width: 120px;
+height: 120px;
+border-radius: 18px;
+display:inline-grid;
+place-items:center;
+background: linear-gradient(135deg, var(--pale-lilac), var(--desaturated-teal));
+box-shadow: var(--shadow-soft);
+flex-shrink: 0;
+}
+.hero .hero-badge.logo--accent { background: linear-gradient(135deg,var(--dusty-lavender-accent),var(--pale-lilac)); }
+
+/* -------------------------
+Article cards / listing
+------------------------- */
+.articles {
+display: grid;
+gap: var(--space-md);
+grid-template-columns: 1fr;
+}
+.article-card {
+display: flex;
+gap: var(--space-md);
+align-items: flex-start;
+}
+.article-card .media {
+flex: 0 0 120px;
+height: 80px;
+border-radius: 10px;
+background: linear-gradient(135deg, var(--pale-lilac), var(--soft-blue-gray));
+box-shadow: var(--shadow-subtle);
+overflow: hidden;
+}
+.article-card .content {
+flex: 1;
+}
+.article-card h3 { margin: 0 0 6px 0; font-size: var(--fs-lg); }
+.article-card p { margin: 0 0 8px 0; color: var(--muted); font-size: var(--fs-sm); }
+
+/* Compact card version */
+.card--compact { padding: var(--space-sm); border-radius: 10px; }
+
+/* Read more link micro-interaction */
+.article-card a.read-more {
+display:inline-block;
+margin-top: 8px;
+font-weight: 600;
+color: var(--text);
+}
+.article-card a.read-more:hover {
+color: var(--text);
+text-decoration: underline;
+text-decoration-color: var(--dusty-lavender-accent);
+transform: translateY(-3px);
+}
+
+/* -------------------------
+Buttons & forms
+------------------------- */
+/* Primary button ensures AA contrast by using darker tint and dark text */
+.btn {
+display: inline-flex;
+gap: 10px;
+align-items: center;
+justify-content: center;
+padding: 10px 16px;
+font-weight: 700;
+font-size: var(--fs-sm);
+border-radius: 10px;
+border: none;
+cursor: pointer;
+transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms;
+background: linear-gradient(180deg, var(--dusty-lavender-accent), var(--accent-contrast));
+color: var(--white);
+box-shadow: 0 6px 18px rgba(161,140,189,0.18);
+}
+.btn:hover,
+.btn:focus {
+transform: translateY(-6px);
+box-shadow: 0 12px 36px rgba(46,42,47,0.12);
+}
+.btn:active { transform: translateY(-2px) scale(.997); }
+
+/* Secondary / ghost button */
+.btn--ghost {
+background: transparent;
+color: var(--text);
+border: 1px solid rgba(46,42,47,0.06);
+box-shadow: none;
+}
+.btn--ghost:hover { box-shadow: var(--shadow-subtle); transform: translateY(-4px); }
+
+/* Form controls */
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+width: 100%;
+padding: 12px 14px;
+border-radius: 10px;
+border: 1px solid rgba(46,42,47,0.06);
+background: var(--white);
+color: var(--text);
+font-size: var(--fs-sm);
+transition: box-shadow 140ms, border-color 140ms;
+}
+input:focus,
+textarea:focus,
+select:focus {
+outline: none;
+box-shadow: var(--shadow-focus);
+border-color: var(--dusty-lavender-accent);
+}
+
+/* Form layout helper */
+.form-row { display:flex; gap: var(--space-sm); }
+.form-row .col { flex:1; }
+
+/* Bigger textarea for create/edit pages */
+textarea {
+  min-height: 220px;
+  width: 100%;
+  resize: vertical;   /* allow user to drag bigger */
+  font-size: 16px;
+  padding: 12px;
+  line-height: 1.5;
+}
+
+/* -------------------------
+Footer
+------------------------- */
+.site-footer {
+margin-top: var(--space-lg);
+padding: var(--space-lg) 0;
+border-top: 1px solid rgba(46,42,47,0.03);
+background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(232,224,244,0.12));
+}
+.site-footer p { color: var(--muted); margin: 0; font-size: var(--fs-xs); }
+
+/* -------------------------
+Responsive breakpoints
+------------------------- */
+@media (min-width: var(--bp-tablet)) {
+.hero__inner { flex-direction: row; text-align: left; }
+.articles { grid-template-columns: repeat(2, 1fr); }
+.article-card .media { height: 100px; }
+}
+
+@media (min-width: var(--bp-desktop)) {
+.site-header .container { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.hero { padding: calc(var(--space-xl)) 0; }
+.articles { grid-template-columns: repeat(3, 1fr); }
+.brand { font-size: var(--fs-md); }
+}
+
+/* -------------------------
+Accessibility & motion considerations
+------------------------- */
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+* { transition: none !important; animation: none !important; transform: none !important; }
+  }
+
+/* Ensure interactive elements have at least reasonable focus size */
+button, a, input, textarea, select { min-height: 36px; }
+
+/* -------------------------
+Additional utilities requested
+------------------------- */
+/* .muted helper already provided earlier as .text-muted */
+.muted { color: var(--muted); }
+
+/* Simple small badge for tags */
+.badge {
+display:inline-block;
+padding: 6px 10px;
+border-radius: 999px;
+background: linear-gradient(180deg, var(--pale-lilac), var(--soft-blue-gray));
+font-size: var(--fs-xs);
+color: var(--text);
+box-shadow: var(--shadow-subtle);
+}
+
+.logo--accent { background: var(--dusty-lavender-accent); color: var(--white); }
+
+.logo--mono svg, .logo--mono img { filter: none; opacity: 0.95; }
+

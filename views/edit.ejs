@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Edit</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <%- include("partials/header.ejs") %>
+    <p>this is the page for editing existing blog posts</p>
+    <form action="/edit/<%= postId %>" method="POST">
+        
+        <input type="text" name="title" placeholder="Title" value="<%= title %>" required >
+        <br>
+        
+        <textarea name="content" rows="12"><%= content %></textarea>
+        <br>
+        
+        <button type="submit">Update Post</button>
+    </form>
+    <%- include("partials/footer.ejs") %>
+</body>
+</html>

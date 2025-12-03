@@ -1,0 +1,61 @@
+<html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blogSite</title>
+    <style>
+        h1{
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <%- include("partials/header.ejs") %>
+    <h1 > your daily journal !</h1>
+    <h3>Your posts here:</h2>
+   
+      <!-- <h3 id="post-1-title">Post title</h3>
+      <p class="muted">Short excerpt or date · read time</p>
+      <p>First 1–2 lines of the post content...</p>
+       -->
+    
+
+
+    <% if (!locals.posts || locals.posts.length === 0) { %>
+  <p>No posts available.</p>
+<% } else { %>
+  <ul class="articles">
+    <% locals.posts.forEach((post, index) => { %>
+      <li>
+        <!-- Each post gets its own card -->
+        <article class="card article-card" aria-labelledby="post-<%= index %>-title">
+          <div class="media" aria-hidden="true">
+            <% /* optional thumbnail: use post.thumbnail if available */ %>
+            <% if (post.thumbnail) { %>
+              <img src="<%= post.thumbnail %>" alt="" style="width:100%;height:100%;object-fit:cover;">
+            <% } %>
+          </div>
+
+          <div class="content">
+            <h3 id="post-<%= index %>-title"><%= post.title %></h3>
+
+            <!-- Excerpt: use server-side excerpt or clamp visually -->
+            <p class="excerpt"><%= post.excerpt ? post.excerpt : post.content %></p>
+
+            <a class="read-more" href="/post/<%= index %>">Read more →</a>
+            <br>
+            <a href="/edit/<%= index %>">Edit</a>
+          </div>
+        </article>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+    
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html></html>

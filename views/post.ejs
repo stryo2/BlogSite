@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> — Your Journal</title>
+
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="container" style="padding: 32px 0;">
+    <article class="card" aria-labelledby="post-title">
+      <header>
+        <h1 id="post-title"><%= title %></h1>
+        <p class="muted">Date : <%=new Date().toLocaleDateString() %></p>
+      </header>
+
+     
+        <%= content %>
+      </section>
+
+      <footer style="margin-top:16px;">
+        <a class="btn btn--ghost" href="/edit/<%= postId %>">Edit this post</a>
+        <a style="margin-left:12px" href="/">Back</a>
+      </footer>
+    </article>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

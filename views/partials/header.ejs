@@ -1,0 +1,25 @@
+<!-- views/partials/header.ejs (partial only) -->
+<header class="site-header">
+  <div class="container">
+    <!-- <div class="muted">
+            <div><%=new Date().getHours()%>:<%=new Date().getMinutes() %>:<%=new Date().getSeconds() %></div>
+          </div> -->
+    <div class="logo">
+      <a href="/" aria-label="Home">
+        <div class="logo--badge" aria-hidden="true">
+          <!-- place inline SVG or <img src="/path/to/favicon.svg"> -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="currentColor" />
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="brand">Your Journal</div>
+
+    <nav class="site-nav" role="navigation" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/create">Create</a>
+    </nav>
+  </div>
+</header>
